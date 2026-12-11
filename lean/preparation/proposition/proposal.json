@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $v\\ge 3$, let $C_v$ be the simple cycle on $v$ vertices.",
+      "id": "cycle-domain",
+      "lean_fragment": "∀ (v : ℕ) (hv : 3 ≤ v),\n      let cyclicSucc : Fin v → Fin v :=\n        fun i => ⟨(i.val + 1) % v, Nat.mod_lt _ (by omega)⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a finite simple graph $F$ with no isolated vertices and an integer $k\\ge 0$, let $c_k(F)$ be the number of ordered edge words $(e_1,\\ldots,e_k)\\in E(F)^k$ that use every edge of $F$ at least once",
+      "id": "full-support-words",
+      "lean_fragment": "let identityWords : Finset (Fin (2 * (v - 1)) → Fin v) :=\n        Finset.univ.filter fun word =>\n          Function.Surjective word",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "satisfy $\\tau_{e_1}\\cdots\\tau_{e_k}=1$ in the symmetric group on $V(F)$. For an edge $e=\\{a,b\\}$, the permutation $\\tau_e=(a\\,b)$ swaps its endpoints.",
+      "id": "identity-product",
+      "lean_fragment": "(List.ofFn (fun j => Equiv.swap (word j) (cyclicSucc (word j)))).prod = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $m\\ge 0$, put $\\operatorname{Cat}_m=\\frac{1}{m+1}\\binom{2m}{m}$.",
+      "id": "catalan-factor",
+      "lean_fragment": "let catalanIndex := v - 2\n      identityWords.card =\n        v * (v - 1) ^ 2 * (Nat.choose (2 * catalanIndex) catalanIndex / (catalanIndex + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Shapiro conjectures that\n\n$$\nc_{2(v-1)}(C_v)=v(v-1)^2\\operatorname{Cat}_{v-2}.\n$$",
+      "id": "count-equality",
+      "lean_fragment": "identityWords.card =\n        v * (v - 1) ^ 2 * (Nat.choose (2 * catalanIndex) catalanIndex / (catalanIndex + 1))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ce90eb450a2647182796e7a2cbf5db24f00ed1c6",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement labels cycle edges by cyclic successors and counts the words that cover all edges and whose ordered endpoint swaps multiply to the identity. It states the proposed Catalan product for every cycle with at least three vertices.",
+      "credit": "Boris Shapiro posed the cycle formula in the second part of Conjecture One. He reports checks through six vertices and requests a proof in the final list of computational questions. The recorded Trureturing theorem addresses the tree criterion in the third part.",
+      "motivation": "The conjecture asks for a closed count of ordered identity words at genus-zero length whose edge support is a whole simple cycle. It specifies the contribution of this graph family to the support expansion of transposition Cayley moments.",
+      "statement": "For every integer $v\\ge 3$, let $C_v$ be the simple cycle on $v$ vertices. Shapiro conjectures that\n\n$$\nc_{2(v-1)}(C_v)=v(v-1)^2\\operatorname{Cat}_{v-2}.\n$$",
+      "title": "Shapiro’s Catalan formula for identity words on cycles"
+    },
+    "zh": {
+      "contribution": "形式化按循环后继为圈边编号，计数覆盖所有边标签且端点换位按词序相乘为恒等置换的边词。命题断言每个至少有三个顶点的简单圈都满足所给的卡塔兰数乘积公式。",
+      "credit": "Boris Shapiro 在猜想一第二项提出圈图公式，报告核验至六个顶点，并在文末的计算问题清单中请求证明。已登记的 Trureturing 定理回答猜想一第三项的树上判据。",
+      "motivation": "该猜想询问在亏格零的长度下，有多少有序恒等词恰以整个简单圈为边支撑。这个闭式将确定圈图在换位凯莱谱矩支撑展开中的贡献。",
+      "statement": "对任意整数 $v\\ge 3$，设 $C_v$ 为有 $v$ 个顶点的简单圈。Shapiro 猜想\n\n$$\nc_{2(v-1)}(C_v)=v(v-1)^2\\operatorname{Cat}_{v-2}.\n$$",
+      "title": "Shapiro 关于圈图恒等词计数的卡塔兰数公式猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-190713-4BFB-ShapiroCycleIdentityWordCount",
+  "review_scope": {
+    "boundary_cases": "Order three gives a triangle and length four. Orders zero, one and two are outside the simple cycle domain.",
+    "correspondence": {
+      "conclusion": "The filtered word count equals the order times the square of one less than the order times the Catalan number indexed by two less than the order.",
+      "correspondence": "Relabeling induces a bijection on words and conjugates the endpoint swaps by a single renaming. Full support and identity product are preserved, giving the coefficient for the abstract cycle.",
+      "definitions": "A cycle edge label denotes the unordered pair of that vertex and its successor. A word maps finite positions to edge labels. The filter tests full support and identity product of the endpoint swaps.",
+      "hypotheses": "The cycle order is an integer at least three. The cyclic construction gives a finite simple graph without isolated vertices. The length is fixed at twice one less than the order.",
+      "reviewer": "site-review-XR3WueEUmu0QWVAm4VgKGmcur9PaJibLXJIvz9Rl35Y",
+      "scope": "The target covers the entire second part. The source separately states the star enumeration and the tree criterion and asks for the coefficients of all connected supports.",
+      "source_statement": "Shapiro’s Conjecture One, second part, gives a Catalan count for full-support identity words on a simple cycle of arbitrary order at twice the order minus two."
+    },
+    "dependencies": "Mathlib supplies finite types, finite sets, lists, permutations and natural arithmetic. The cycle, word condition and closed form are built directly into the target.",
+    "domains": "Order, word length and count lie in the natural numbers. Finite ordered positions index words, while successor labels enumerate the edges of the finite cycle.",
+    "nonvacuity": "Order three is admissible and has a full-support word whose product is the identity by the triangle relation. The source reports checks through order six. Larger orders remain in the target.",
+    "preparer": "site-publication-ce90eb450a2647182796e7a2cbf5db24f00ed1c6",
+    "reviewer": "site-review-XR3WueEUmu0QWVAm4VgKGmcur9PaJibLXJIvz9Rl35Y",
+    "source_sha256": "8aa2d6f341c9820577308e38faaded88441ef9daa94edf6fd24d1cb3a88f3b06",
+    "target_digest": "6fe54edb1b4ab9c8aebeca5b5d529fa561fa5fa96659537a5a55f8d1550fa2df"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Boris Shapiro"
+    ],
+    "locator": "Section Four point One, page thirteen, Conjecture One, second part.",
+    "path": "README.md",
+    "prior_credit": "Boris Shapiro posed the cycle formula in the second part of Conjecture One. On page fourteen he reports verifying it for cycles on at most six vertices.\nBoris Shapiro 在猜想一第二项提出圈图公式，并在第十四页报告已核验至多六个顶点的简单圈。",
+    "revision": "ce90eb450a2647182796e7a2cbf5db24f00ed1c6",
+    "sha256": "8aa2d6f341c9820577308e38faaded88441ef9daa94edf6fd24d1cb3a88f3b06"
+  },
+  "source_digest": "8aa2d6f341c9820577308e38faaded88441ef9daa94edf6fd24d1cb3a88f3b06",
+  "sources": {
+    "README.md": {
+      "sha256": "8aa2d6f341c9820577308e38faaded88441ef9daa94edf6fd24d1cb3a88f3b06"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    ∀ (v : ℕ) (hv : 3 ≤ v),\n      let cyclicSucc : Fin v → Fin v :=\n        fun i => ⟨(i.val + 1) % v, Nat.mod_lt _ (by omega)⟩\n      let identityWords : Finset (Fin (2 * (v - 1)) → Fin v) :=\n        Finset.univ.filter fun word =>\n          Function.Surjective word ∧\n            (List.ofFn (fun j => Equiv.swap (word j) (cyclicSucc (word j)))).prod = 1\n      let catalanIndex := v - 2\n      identityWords.card =\n        v * (v - 1) ^ 2 * (Nat.choose (2 * catalanIndex) catalanIndex / (catalanIndex + 1))\n",
+    "state": "preparing",
+    "target_digest": "6fe54edb1b4ab9c8aebeca5b5d529fa561fa5fa96659537a5a55f8d1550fa2df"
+  },
+  "target_id": "proposition"
+}
