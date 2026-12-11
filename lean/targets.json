@@ -24,6 +24,30 @@
           "value": "该猜想为用遍简单圈各边的最短恒等词给出闭式计数，从而确定简单圈在亏格零换位分解枚举中的贡献。"
         }
       },
+      "review": {
+        "boundary_cases": "Order three gives a triangle and length four. Orders zero, one and two are outside the simple cycle domain.",
+        "correspondence": {
+          "conclusion": "The filtered word count equals the order times the square of one less than the order times the Catalan number indexed by two less than the order.",
+          "correspondence": "Relabeling induces a bijection on words and conjugates the endpoint swaps by a single renaming. Full support and identity product are preserved, giving the coefficient for the abstract cycle.",
+          "definitions": "A cycle edge label denotes the unordered pair of that vertex and its successor. A word maps finite positions to edge labels. The filter tests full support and identity product of the endpoint swaps.",
+          "hypotheses": "The cycle order is an integer at least three. The cyclic construction gives a finite simple graph without isolated vertices. The length is fixed at twice one less than the order.",
+          "reviewer": "site-review-XR3WueEUmu0QWVAm4VgKGmcur9PaJibLXJIvz9Rl35Y",
+          "scope": "The target covers the entire second part. The source separately states the star enumeration and the tree criterion and asks for the coefficients of all connected supports.",
+          "source_statement": "Shapiro’s Conjecture One, second part, gives a Catalan count for full-support identity words on a simple cycle of arbitrary order at twice the order minus two."
+        },
+        "dependencies": "Mathlib supplies finite types, finite sets, lists, permutations and natural arithmetic. The cycle, word condition and closed form are built directly into the target.",
+        "domains": "Order, word length and count lie in the natural numbers. Finite ordered positions index words, while successor labels enumerate the edges of the finite cycle.",
+        "evidence": {
+          "audit_sha256": "5251d47b13e7a91cfb8da5838e32b8a649ead787e838343a68dda5f02b7a1c21",
+          "owner_pull_request": 1,
+          "proposal_sha256": "917313bb64ba35a3c2aa89c809548b8c64b715c1463ec003c86e1fde65b9a3a4"
+        },
+        "nonvacuity": "Order three is admissible and has a full-support word whose product is the identity by the triangle relation. The source reports checks through order six. Larger orders remain in the target.",
+        "preparer": "site-publication-ce90eb450a2647182796e7a2cbf5db24f00ed1c6",
+        "reviewer": "site-review-XR3WueEUmu0QWVAm4VgKGmcur9PaJibLXJIvz9Rl35Y",
+        "source_sha256": "8aa2d6f341c9820577308e38faaded88441ef9daa94edf6fd24d1cb3a88f3b06",
+        "target_digest": "6fe54edb1b4ab9c8aebeca5b5d529fa561fa5fa96659537a5a55f8d1550fa2df"
+      },
       "source": {
         "authors": [
           "Boris Shapiro"
@@ -34,7 +58,7 @@
         "revision": "ce90eb450a2647182796e7a2cbf5db24f00ed1c6",
         "sha256": "8aa2d6f341c9820577308e38faaded88441ef9daa94edf6fd24d1cb3a88f3b06"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6fe54edb1b4ab9c8aebeca5b5d529fa561fa5fa96659537a5a55f8d1550fa2df"
     }
   }
