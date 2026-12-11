@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At order three the construction yields all three triangle edges. The lower bound excludes the loop and repeated-edge degeneracies at orders one and two.",
+      "clause": "cycle-domain",
+      "conclusion": "There is exactly one label for each edge of a simple cycle of the prescribed order. Relabeling preserves the coefficient by conjugating the endpoint swaps.",
+      "definitions": "The unordered pair of a finite label and its modular successor is one cycle edge. The last label connects back to the first.",
+      "dependencies": "Finite natural labels and modular arithmetic define the successor, using the lower bound to verify its range.",
+      "hypotheses": "The positive modulus gives a valid successor. At order at least three, neither one step nor two steps can return to a label. This makes the endpoints distinct and prevents two labels from encoding the same unordered edge.",
+      "nonvacuity": "The triangle satisfies the hypothesis and the same successor construction yields a cycle at every larger order.",
+      "quantifiers": "Every natural order with evidence that it is at least three is included, exactly representing the manuscript’s admissible integers.",
+      "scope_and_credit": "Shapiro specifies the cycle family in the second part of Conjecture One. The definition of the support coefficient on page four makes a single representative sufficient for each order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a triangle four positions are available for three edge labels. All three must occur, with repetition permitted.",
+      "clause": "full-support-words",
+      "conclusion": "The support test selects every word using all edges. The second test checks identity product before the cardinality counts each qualifying sequence once.",
+      "definitions": "The domain indexes ordered positions and the codomain labels cycle edges. Surjectivity means that every edge is used at least once.",
+      "dependencies": "The finite function space enumerates the words and surjectivity tests support without restrictions on the multiplicity of an individual edge.",
+      "hypotheses": "Every cycle in the target meets the finite simple graph and no-isolated-vertices requirements of the source definition. The cycle conjecture fixes the word length.",
+      "nonvacuity": "There are enough positions for every label at all admissible orders. The triangle relation yields a length-four word using all three edges whose product is the identity.",
+      "quantifiers": "For each admissible order the finite function universe ranges over all words of the prescribed length, including repeated edge labels.",
+      "scope_and_credit": "Page four defines the full-support coefficient and page thirteen specializes it to cycles at genus-zero length.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The triangle includes the wraparound swap between its final and initial vertex. Reversing the multiplication convention would invert the product of these involutions and preserve equality to the identity.",
+      "clause": "identity-product",
+      "conclusion": "The product of the listed swaps is tested for equality to the group identity, as in Shapiro’s coefficient definition.",
+      "definitions": "The swap exchanges the endpoints of that cycle edge in the symmetric group on the finite vertex set. The list construction enumerates positions in order.",
+      "dependencies": "The definition uses finite permutation swaps, list enumeration and the permutation group product from Mathlib.",
+      "hypotheses": "The cycle bound makes the two endpoints distinct. Every word letter is a cycle edge by its finite label type.",
+      "nonvacuity": "The triangle relation in the source gives an identity word of length four by appending the resulting edge swap. All three edges occur.",
+      "quantifiers": "The ordered identity test applies to every candidate word and evaluates the letter at every position.",
+      "scope_and_credit": "Shapiro defines endpoint swaps and ordered identity products on page four. The separate tree criterion is listed on page fourteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order three the index is one and the central binomial coefficient is two. Dividing by two gives the Catalan factor one.",
+      "clause": "catalan-factor",
+      "conclusion": "The quotient is integral by the standard Catalan formula, so the natural quotient gives the stated Catalan factor exactly.",
+      "definitions": "The Catalan quotient is the central binomial coefficient divided by one more than its index. The choice arguments are twice the index and the index.",
+      "dependencies": "Natural binomial coefficients and exact division implement the closed form. The target invokes no cycle word count theorem.",
+      "hypotheses": "The order bound ensures that subtraction of two agrees with integer arithmetic and that the divisor is positive.",
+      "nonvacuity": "At each admissible order the factor is defined. At order three it gives a positive prediction for the count.",
+      "quantifiers": "The manuscript defines the Catalan numbers at nonnegative indices. The target uses the index given by its cycle order.",
+      "scope_and_credit": "The manuscript spells out the standard Catalan closed form used in Shapiro’s second part.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The triangle’s predicted count is twelve for length four. The paper reports finite checks through order six and leaves the upper range unrestricted.",
+      "clause": "count-equality",
+      "conclusion": "The target asserts the exact equality with the square on the order minus one and the Catalan index given by the order minus two.",
+      "definitions": "The left side counts the filtered words of the required length. The right side multiplies the order, the square of one less than the order and the Catalan factor.",
+      "dependencies": "The equation uses the cardinality of the defined filter and natural arithmetic, with no imported tree result.",
+      "hypotheses": "The length is twice one less than the cycle order, the genus-zero length for a connected cycle in Shapiro’s framework.",
+      "nonvacuity": "The triangle gives an admissible instance with a positive prediction. Every higher order also gives a concrete admissible cycle.",
+      "quantifiers": "The equality is asserted for every simple cycle order at least three, including all orders beyond the paper’s finite checks.",
+      "scope_and_credit": "Boris Shapiro poses the equality on page thirteen, reports finite checks on page fourteen and requests a proof of the conjecture on page nineteen.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "917313bb64ba35a3c2aa89c809548b8c64b715c1463ec003c86e1fde65b9a3a4",
+  "repository": "lean4human/L4H-20261211-190713-4BFB-ShapiroCycleIdentityWordCount",
+  "reviewer_operation": "site-review-XR3WueEUmu0QWVAm4VgKGmcur9PaJibLXJIvz9Rl35Y",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Page four defines the support coefficient using ordered edge words with full support and identity product. Page thirteen asserts the cycle equality as Conjecture One, second part. The five audited clauses cover the cycle domain, word length and full support, endpoint transpositions and identity product, Catalan factor, and the exact equality. Page fourteen records finite checks through order six. The other parts address the star count and tree criterion, while the broader request on page nineteen ranges over all connected supports.",
+  "source_digest": "8aa2d6f341c9820577308e38faaded88441ef9daa94edf6fd24d1cb3a88f3b06",
+  "target_id": "proposition"
+}
