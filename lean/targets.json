@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-190713-4BFB-ShapiroCycleIdentityWordCount",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $v\\ge 3$, let $C_v$ be the simple cycle on $v$ vertices. Shapiro conjectures that\n\n$$\nc_{2(v-1)}(C_v)=v(v-1)^2\\operatorname{Cat}_{v-2}.\n$$",
+          "title": "Shapiro’s Catalan formula for identity words on cycles",
+          "value": "The conjecture gives a closed count for shortest identity words that use every edge of a cycle. It specifies the cycle contribution within the genus-zero enumeration of transposition factorizations."
+        },
+        "zh": {
+          "statement": "对任意整数 $v\\ge 3$，设 $C_v$ 为有 $v$ 个顶点的简单圈。Shapiro 猜想\n\n$$\nc_{2(v-1)}(C_v)=v(v-1)^2\\operatorname{Cat}_{v-2}.\n$$",
+          "title": "Shapiro 关于圈图恒等词计数的卡塔兰数公式猜想",
+          "value": "该猜想为用遍简单圈各边的最短恒等词给出闭式计数，从而确定简单圈在亏格零换位分解枚举中的贡献。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Boris Shapiro"
+        ],
+        "locator": "Section Four point One, page thirteen, Conjecture One, second part.",
+        "path": "README.md",
+        "prior_credit": "Boris Shapiro posed the cycle formula in the second part of Conjecture One. On page fourteen he reports verifying it for cycles on at most six vertices.\nBoris Shapiro 在猜想一第二项提出圈图公式，并在第十四页报告已核验至多六个顶点的简单圈。",
+        "revision": "ce90eb450a2647182796e7a2cbf5db24f00ed1c6",
+        "sha256": "8aa2d6f341c9820577308e38faaded88441ef9daa94edf6fd24d1cb3a88f3b06"
+      },
+      "state": "preparing",
+      "target_digest": "6fe54edb1b4ab9c8aebeca5b5d529fa561fa5fa96659537a5a55f8d1550fa2df"
+    }
+  }
 }
